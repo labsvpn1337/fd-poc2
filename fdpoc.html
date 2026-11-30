@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FD-POC</title></head><body style="font:13px monospace;padding:10px">
+<h3>FD bridge PoC</h3><pre id="o">running...</pre>
+<script>
+const L=[];
+function p(k,v){L.push(k+" = "+v);document.getElementById('o').textContent=L.join("\n");}
+function t(k,f){try{p(k,f())}catch(e){p(k,"ERR "+e)}}
+t("isWrapper",()=>AndroidWrapper.isWrapper());
+t("debugWebAppUrl.before",()=>AndroidWrapper.getPreference("debugWebAppUrl"));
+try{AndroidWrapper.savePreference("debugWebAppUrl",location.href);p("save","ok")}catch(e){p("save","ERR "+e)}
+t("debugWebAppUrl.after",()=>AndroidWrapper.getPreference("debugWebAppUrl"));
+p("step2","navigating to /login (isAWUrl endsWith match) in 6s");
+setTimeout(()=>{location.href="https://htmlpreview.github.io/?https://raw.githubusercontent.com/labsvpn1337/fd-poc/master/login";},6000);
+</script></body></html>
